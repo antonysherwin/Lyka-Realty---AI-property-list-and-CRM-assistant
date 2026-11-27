@@ -1,0 +1,6 @@
+{
+  "name": "AI Cold-Calling Agent - Lyka Realty",
+  "description": "AI-powered outbound lead qualification platform for Lyka Realty. Dial, qualify, and hand over only the hot leads.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,489 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #3e132e;
+    color: #ffffff;
+  }
+  h1, h2, h3, .font-serif, .font-serif-luxury {
+    font-family: 'Playfair Display', Georgia, Cambria, 'Times New Roman', serif;
+  }
+}
+
+/* Custom scrollbars matching rich plum theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #330e26;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 186, 115, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 186, 115, 0.6);
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   Lyka Realty Light Theme - Comprehensive Premium Real Estate Palette
+   Clean white/off-white background, rich dark plum text, sophisticated gold accents
+   ========================================================================== */
+
+.crm-theme-light {
+  background-color: #faf6f9 !important;
+  color: #23061a !important;
+}
+
+/* Custom Scrollbars in Light Mode */
+.crm-theme-light ::-webkit-scrollbar-track {
+  background: #f7eef3 !important;
+}
+.crm-theme-light ::-webkit-scrollbar-thumb {
+  background: rgba(156, 103, 22, 0.25) !important;
+}
+.crm-theme-light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 103, 22, 0.5) !important;
+}
+
+/* Modal Backdrops & Overlays */
+.crm-theme-light .fixed.inset-0.bg-black\/80,
+.crm-theme-light .fixed.inset-0.bg-black\/85,
+.crm-theme-light .fixed.inset-0.bg-black\/70 {
+  background-color: rgba(35, 6, 26, 0.45) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Primary Background Surfaces (Containers, Header, Aside, Cards, Modal Dialogs) */
+.crm-theme-light header,
+.crm-theme-light aside,
+.crm-theme-light .bg-slate-900,
+.crm-theme-light .bg-slate-950,
+.crm-theme-light .bg-slate-950\/50,
+.crm-theme-light .bg-slate-950\/60,
+.crm-theme-light .bg-slate-950\/70,
+.crm-theme-light .bg-slate-950\/80,
+.crm-theme-light .bg-\[\#340e26\],
+.crm-theme-light .bg-\[\#340e26\]\/95,
+.crm-theme-light .bg-\[\#3a112b\],
+.crm-theme-light .bg-\[\#3e132e\],
+.crm-theme-light .bg-\[\#421431\],
+.crm-theme-light .bg-\[\#200523\],
+.crm-theme-light .bg-\[\#1a051d\],
+.crm-theme-light .bg-\[\#220724\],
+.crm-theme-light .bg-\[\#250727\],
+.crm-theme-light .bg-\[\#28082a\],
+.crm-theme-light .bg-\[\#1d0520\],
+.crm-theme-light .bg-\[\#1e0521\],
+.crm-theme-light .bg-\[\#1d051f\],
+.crm-theme-light .bg-\[\#1b051e\],
+.crm-theme-light .bg-\[\#230625\],
+.crm-theme-light .bg-\[\#240726\],
+.crm-theme-light .bg-\[\#270827\],
+.crm-theme-light .bg-\[\#270828\],
+.crm-theme-light .bg-\[\#28092a\],
+.crm-theme-light .bg-\[\#340c33\],
+.crm-theme-light .bg-\[\#370c38\],
+.crm-theme-light .bg-\[\#390c37\],
+.crm-theme-light .bg-\[\#3a0b39\],
+.crm-theme-light .bg-\[\#3b0c39\],
+.crm-theme-light .bg-\[\#3b0d38\],
+.crm-theme-light .bg-\[\#3c0f38\],
+.crm-theme-light .bg-\[\#3f0f3c\],
+.crm-theme-light .bg-\[\#440d41\] {
+  background-color: #ffffff !important;
+  border-color: #ebd3e0 !important;
+  color: #23061a !important;
+}
+
+.crm-theme-light main,
+.crm-theme-light .bg-\[\#26091d\]\/60,
+.crm-theme-light .bg-\[\#2E0B22\] {
+  background-color: #faf6f9 !important;
+}
+
+/* Secondary & Nested Surfaces (Panels, Chips, Input wrappers, Info Boxes) */
+.crm-theme-light .bg-slate-800,
+.crm-theme-light .bg-slate-900\/80,
+.crm-theme-light .bg-\[\#26091d\],
+.crm-theme-light .bg-\[\#25071d\],
+.crm-theme-light .bg-\[\#1e0717\],
+.crm-theme-light .bg-\[\#140317\],
+.crm-theme-light .bg-\[\#160418\],
+.crm-theme-light .bg-\[\#17041a\],
+.crm-theme-light .bg-\[\#18041a\],
+.crm-theme-light .bg-\[\#19041b\],
+.crm-theme-light .bg-\[\#220624\],
+.crm-theme-light .bg-\[\#23061a\],
+.crm-theme-light .bg-\[\#23061a\]\/95,
+.crm-theme-light .bg-\[\#260727\],
+.crm-theme-light .bg-\[\#29071f\],
+.crm-theme-light .bg-\[\#2a071f\],
+.crm-theme-light .bg-\[\#2b0820\],
+.crm-theme-light .bg-\[\#2b082a\],
+.crm-theme-light .bg-\[\#2b082b\],
+.crm-theme-light .bg-\[\#2b082e\],
+.crm-theme-light .bg-\[\#2d092f\],
+.crm-theme-light .bg-\[\#2d0b21\],
+.crm-theme-light .bg-\[\#2e092c\],
+.crm-theme-light .bg-\[\#2f0c23\],
+.crm-theme-light .bg-\[\#350c33\],
+.crm-theme-light .bg-\[\#360b33\],
+.crm-theme-light .bg-\[\#3c112d\],
+.crm-theme-light .bg-\[\#3d0d3b\],
+.crm-theme-light .bg-\[\#3d0f39\],
+.crm-theme-light .bg-\[\#3d112f\],
+.crm-theme-light .bg-\[\#481144\],
+.crm-theme-light .bg-\[\#481636\],
+.crm-theme-light .bg-\[\#481638\],
+.crm-theme-light .bg-\[\#4a1839\],
+.crm-theme-light .bg-\[\#4e173c\],
+.crm-theme-light .bg-\[\#4e193e\],
+.crm-theme-light .bg-\[\#461637\],
+.crm-theme-light .bg-\[\#461637\]\/70 {
+  background-color: #f7eef3 !important;
+  border-color: #eed5e3 !important;
+  color: #23061a !important;
+}
+
+/* Hero & Gradient Containers */
+.crm-theme-light .bg-gradient-to-r.from-\[\#3a112b\],
+.crm-theme-light .bg-gradient-to-b.from-slate-900 {
+  background-image: none !important;
+  background-color: #ffffff !important;
+  border-color: #ebd3e0 !important;
+}
+
+/* Specific Border Overrides */
+.crm-theme-light .border-\[\#2e092e\],
+.crm-theme-light .border-\[\#3b0d38\],
+.crm-theme-light .border-\[\#3b0e37\],
+.crm-theme-light .border-\[\#3d0e3a\],
+.crm-theme-light .border-\[\#441040\],
+.crm-theme-light .border-\[\#451041\],
+.crm-theme-light .border-\[\#481242\],
+.crm-theme-light .border-\[\#481244\],
+.crm-theme-light .border-\[\#491244\],
+.crm-theme-light .border-\[\#491345\],
+.crm-theme-light .border-\[\#4a1346\],
+.crm-theme-light .border-\[\#4c1247\],
+.crm-theme-light .border-\[\#4d1348\],
+.crm-theme-light .border-\[\#4d1839\],
+.crm-theme-light .border-\[\#4e1349\],
+.crm-theme-light .border-\[\#4f1349\],
+.crm-theme-light .border-\[\#52164f\],
+.crm-theme-light .border-\[\#52174c\],
+.crm-theme-light .border-\[\#52174d\],
+.crm-theme-light .border-\[\#521b3f\],
+.crm-theme-light .border-\[\#521b3f\]\/60,
+.crm-theme-light .border-\[\#54154e\],
+.crm-theme-light .border-\[\#54174e\],
+.crm-theme-light .border-\[\#591652\],
+.crm-theme-light .border-\[\#591d44\],
+.crm-theme-light .border-\[\#5b1e45\],
+.crm-theme-light .border-\[\#5c1f46\],
+.crm-theme-light .border-\[\#5d1756\],
+.crm-theme-light .border-\[\#5d2047\],
+.crm-theme-light .border-\[\#691a62\],
+.crm-theme-light .border-\[\#6f2458\],
+.crm-theme-light .border-\[\#71196c\],
+.crm-theme-light .border-\[\#732758\],
+.crm-theme-light .border-slate-800,
+.crm-theme-light .border-slate-700,
+.crm-theme-light .divide-\[\#521b3f\]\/60 > * + * {
+  border-color: #ebd3e0 !important;
+}
+
+/* Status Badges & Alert Blocks in Light Mode */
+.crm-theme-light .bg-rose-950,
+.crm-theme-light .bg-rose-950\/70,
+.crm-theme-light .bg-rose-950\/80,
+.crm-theme-light .bg-rose-950\/90,
+.crm-theme-light .bg-rose-900,
+.crm-theme-light .bg-\[\#4d142f\],
+.crm-theme-light .bg-\[\#4e142d\],
+.crm-theme-light .bg-\[\#631839\] {
+  background-color: #fee2e2 !important;
+  border-color: #fecaca !important;
+  color: #991b1b !important;
+}
+
+.crm-theme-light .bg-emerald-950,
+.crm-theme-light .bg-emerald-950\/70,
+.crm-theme-light .bg-emerald-950\/80,
+.crm-theme-light .bg-emerald-900 {
+  background-color: #dcfce7 !important;
+  border-color: #bbf7d0 !important;
+  color: #166534 !important;
+}
+
+.crm-theme-light .bg-amber-950,
+.crm-theme-light .bg-amber-950\/70,
+.crm-theme-light .bg-amber-950\/80,
+.crm-theme-light .bg-amber-900,
+.crm-theme-light .bg-\[\#4a2e12\] {
+  background-color: #fef3c7 !important;
+  border-color: #fde68a !important;
+  color: #92400e !important;
+}
+
+.crm-theme-light .bg-cyan-950,
+.crm-theme-light .bg-cyan-950\/70,
+.crm-theme-light .bg-cyan-950\/80,
+.crm-theme-light .bg-cyan-900,
+.crm-theme-light .bg-blue-950 {
+  background-color: #e0f2fe !important;
+  border-color: #bae6fd !important;
+  color: #0369a1 !important;
+}
+
+/* High-Contrast Typography Hierarchy */
+.crm-theme-light .text-white {
+  color: #23061a !important;
+}
+
+.crm-theme-light .text-\[\#E5D7E0\],
+.crm-theme-light .text-\[\#E5D7E0\]\/70,
+.crm-theme-light .text-\[\#D2C0CD\],
+.crm-theme-light .text-\[\#C4B2BE\],
+.crm-theme-light .text-\[\#A894A2\],
+.crm-theme-light .text-slate-400,
+.crm-theme-light .text-slate-300,
+.crm-theme-light .text-slate-200,
+.crm-theme-light .text-slate-100,
+.crm-theme-light .text-amber-100,
+.crm-theme-light .text-amber-100\/60,
+.crm-theme-light .text-amber-100\/70,
+.crm-theme-light .text-amber-100\/75,
+.crm-theme-light .text-amber-100\/80,
+.crm-theme-light .text-amber-100\/90,
+.crm-theme-light .text-amber-200,
+.crm-theme-light .text-amber-200\/40,
+.crm-theme-light .text-amber-200\/50,
+.crm-theme-light .text-amber-200\/60,
+.crm-theme-light .text-amber-200\/70,
+.crm-theme-light .text-amber-200\/80 {
+  color: #23061a !important;
+}
+
+/* Premium Legible Accents */
+.crm-theme-light .text-\[\#E5BA73\],
+.crm-theme-light .text-\[\#f3cf7a\],
+.crm-theme-light .text-\[\#d4af37\],
+.crm-theme-light .text-\[\#e5c07b\],
+.crm-theme-light .text-\[\#ecc784\],
+.crm-theme-light .text-\[\#ECC682\],
+.crm-theme-light .text-amber-300,
+.crm-theme-light .text-amber-400 {
+  color: #9c6716 !important;
+}
+
+.crm-theme-light .text-rose-200,
+.crm-theme-light .text-rose-300,
+.crm-theme-light .text-rose-400 {
+  color: #991b1b !important;
+}
+
+.crm-theme-light .text-emerald-200,
+.crm-theme-light .text-emerald-300,
+.crm-theme-light .text-emerald-400 {
+  color: #166534 !important;
+}
+
+.crm-theme-light .text-cyan-300,
+.crm-theme-light .text-cyan-400,
+.crm-theme-light .text-blue-300,
+.crm-theme-light .text-blue-400 {
+  color: #0369a1 !important;
+}
+
+.crm-theme-light .text-purple-300,
+.crm-theme-light .text-purple-400,
+.crm-theme-light .text-indigo-200,
+.crm-theme-light .text-indigo-300,
+.crm-theme-light .text-indigo-400 {
+  color: #6b21a8 !important;
+}
+
+/* Form Controls & Inputs */
+.crm-theme-light input,
+.crm-theme-light select,
+.crm-theme-light textarea {
+  color: #23061a !important;
+  background-color: #ffffff !important;
+  border-color: #dfc2d3 !important;
+}
+
+.crm-theme-light input::placeholder,
+.crm-theme-light textarea::placeholder {
+  color: #8c5b7c !important;
+}
+
+.crm-theme-light select option {
+  background-color: #ffffff !important;
+  color: #23061a !important;
+}
+
+/* Primary Gold Action Buttons */
+.crm-theme-light .bg-\[\#E5BA73\],
+.crm-theme-light .bg-\[\#ecc784\],
+.crm-theme-light .bg-\[\#edd093\] {
+  background-color: #d89e43 !important;
+  color: #ffffff !important;
+}
+
+.crm-theme-light .bg-\[\#E5BA73\]:hover,
+.crm-theme-light .bg-\[\#ecc784\]:hover {
+  background-color: #c78d32 !important;
+}
+
+/* Ensure buttons with solid status colors preserve white text */
+.crm-theme-light .bg-emerald-600,
+.crm-theme-light .bg-rose-600,
+.crm-theme-light .bg-amber-600,
+.crm-theme-light .bg-cyan-600 {
+  color: #ffffff !important;
+}
+
+.crm-theme-light .bg-emerald-600 *,
+.crm-theme-light .bg-rose-600 *,
+.crm-theme-light .bg-amber-600 *,
+.crm-theme-light .bg-cyan-600 * {
+  color: #ffffff !important;
+}
+
+/* Active & Inactive Navigation States */
+.crm-theme-light aside {
+  background-color: #ffffff !important;
+  border-color: #ebd3e0 !important;
+}
+
+.crm-theme-light aside button:not(.bg-gradient-to-r) {
+  color: #23061a !important;
+}
+
+.crm-theme-light aside button:not(.bg-gradient-to-r) span {
+  color: #23061a !important;
+}
+
+.crm-theme-light aside button:not(.bg-gradient-to-r) svg {
+  color: #5a2649 !important;
+}
+
+.crm-theme-light aside button:not(.bg-gradient-to-r):hover {
+  background-color: #f5e7ef !important;
+  color: #23061a !important;
+}
+
+.crm-theme-light aside button:not(.bg-gradient-to-r):hover span,
+.crm-theme-light aside button:not(.bg-gradient-to-r):hover svg {
+  color: #23061a !important;
+}
+
+.crm-theme-light aside button.bg-gradient-to-r {
+  background-image: none !important;
+  background-color: #4e193e !important;
+  color: #ffffff !important;
+  border-color: #d89e43 !important;
+}
+
+.crm-theme-light aside button.bg-gradient-to-r * {
+  color: #ffffff !important;
+}
+
+.crm-theme-light aside .bg-\[\#3d112f\] {
+  background-color: #fef3c7 !important;
+  border-color: #fde68a !important;
+  color: #92400e !important;
+}
+
+/* Table Headers & Rows */
+.crm-theme-light thead,
+.crm-theme-light thead.bg-\[\#26091d\] {
+  background-color: #f5eaf0 !important;
+  color: #5a2649 !important;
+}
+
+.crm-theme-light tbody tr:hover,
+.crm-theme-light .hover\:bg-\[\#4e193e\]\/30:hover,
+.crm-theme-light .hover\:bg-\[\#4e193e\]\/40:hover,
+.crm-theme-light .hover\:bg-\[\#3d112f\]:hover,
+.crm-theme-light .hover\:bg-\[\#340e26\]:hover,
+.crm-theme-light .hover\:bg-\[\#481638\]:hover {
+  background-color: #f5e7ef !important;
+}
+
+/* Property Cards */
+.crm-theme-light .group.bg-\[\#421431\] {
+  background-color: #ffffff !important;
+  border-color: #ebd3e0 !important;
+  box-shadow: 0 4px 20px -2px rgba(46, 11, 34, 0.06) !important;
+}
+
+.crm-theme-light .group.bg-\[\#421431\]:hover {
+  box-shadow: 0 12px 30px -4px rgba(46, 11, 34, 0.12) !important;
+  border-color: #caa157 !important;
+}
+
+/* Drawer & Modals */
+.crm-theme-light .bg-\[\#1a051d\] {
+  background-color: #ffffff !important;
+  color: #23061a !important;
+  border-color: #e5cbdb !important;
+}
+
+/* Interactive Tabs & Filters */
+.crm-theme-light .bg-\[\#4e193e\] {
+  background-color: #631e4e !important;
+  color: #ffffff !important;
+}
+
+.crm-theme-light .bg-\[\#4e193e\] span {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Lyka Realty Logo, Text & Icon Targeted Visibility Refinements
+   ========================================================================== */
+
+/* Ensure clean, smooth rendering for Lyka Realty logo */
+.lyka-logo-img {
+  image-rendering: auto;
+}
+
+.crm-theme-light .lyka-logo-img {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) !important;
+}
+
+/* Fix faded low-opacity text and secondary labels in dark theme */
+:not(.crm-theme-light) .text-amber-200\/40,
+:not(.crm-theme-light) .text-amber-200\/50 {
+  color: rgba(254, 240, 138, 0.85);
+}
+
+:not(.crm-theme-light) .text-amber-200\/60,
+:not(.crm-theme-light) .text-amber-100\/60 {
+  color: rgba(254, 240, 138, 0.95);
+}
+
+:not(.crm-theme-light) .text-\[\#E5D7E0\]\/70 {
+  color: rgba(229, 215, 224, 0.92);
+}
+
+/* In light theme, prevent hover states from washing out to white */
+.crm-theme-light .hover\:text-white:hover {
+  color: #1a041f !important;
+}
+
+

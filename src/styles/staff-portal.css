@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Lyka Realty Staff Portal v2 (Premium White + Gold + Maroon Analytics Look)
+   Scoped strictly under .staff-v2
+   ========================================================================== */
+
+.staff-v2 {
+  /* Surface & Backgrounds */
+  --bg-page: #FFFFFF;
+  --bg-section: #FAF7F9;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FDFBFC;
+  --bg-subtle: #F6EFF4;
+  --border: #EDE3EA;
+  --border-strong: #DEC9D7;
+
+  /* Typography */
+  --text-primary: #2B0F22;
+  --text-secondary: #6B5563;
+  --text-muted: #9A8794;
+  --text-inverse: #FFFFFF;
+
+  /* Maroon Brand Palette */
+  --maroon-900: #2E0D25;
+  --maroon-800: #3B1230;
+  --maroon-700: #4E1A3D;
+  --maroon-600: #662450;
+  --maroon-100: #F3E6EE;
+  --maroon-50:  #FAF2F7;
+
+  /* Gold Brand Accents */
+  --gold-700: #9B7020;
+  --gold-600: #B98A2E;
+  --gold-500: #D4A24C;
+  --gold-400: #E6C27A;
+  --gold-200: #F3DCB0;
+  --gold-100: #FBF3E0;
+  --gold-50:  #FDFBF5;
+
+  /* Status Colors */
+  --status-hot: #E5484D;
+  --status-hot-bg: #FEECEE;
+  --status-hot-border: #FDB8BF;
+
+  --status-warm: #F5A524;
+  --status-warm-bg: #FEF7EC;
+  --status-warm-border: #FCE1B6;
+
+  --status-cold: #6B8AFD;
+  --status-cold-bg: #EEF3FF;
+  --status-cold-border: #C8D7FE;
+
+  --status-qualified: #1FA971;
+  --status-qualified-bg: #E8F8F0;
+  --status-qualified-border: #A6E8C8;
+
+  --status-optout: #D6336C;
+  --status-optout-bg: #FDF0F5;
+  --status-optout-border: #F7BFD7;
+
+  --status-blocked: #7A1F3D;
+  --status-blocked-bg: #F8E8EE;
+  --status-blocked-border: #E8B9C8;
+
+  /* Gradients */
+  --grad-maroon: linear-gradient(135deg, #4E1A3D 0%, #3B1230 100%);
+  --grad-maroon-dark: linear-gradient(135deg, #3B1230 0%, #2E0D25 100%);
+  --grad-maroon-hero: linear-gradient(135deg, #4E1A3D 0%, #3B1230 50%, #2E0D25 100%);
+  --grad-gold: linear-gradient(135deg, #E6C27A 0%, #D4A24C 100%);
+  --grad-gold-hover: linear-gradient(135deg, #edd295 0%, #dfb05c 100%);
+  --grad-subtle-card: linear-gradient(180deg, #FFFFFF 0%, #FAF7F9 100%);
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(59, 18, 48, 0.06);
+  --shadow-card-hover: 0 8px 32px rgba(59, 18, 48, 0.12);
+  --shadow-dropdown: 0 12px 36px rgba(46, 13, 37, 0.16);
+
+  /* Dimensions & Radius */
+  --radius-card: 18px;
+  --radius-button: 12px;
+  --radius-pill: 9999px;
+
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* Card primitives */
+.staff-v2 .staff-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+.staff-v2 .staff-card:hover {
+  border-color: var(--border-strong);
+}
+
+.staff-v2 .staff-card-hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--gold-400);
+}
+
+/* Maroon Highlight Card */
+.staff-v2 .staff-card-maroon {
+  background: var(--grad-maroon);
+  border: 1px solid rgba(230, 194, 122, 0.3);
+  color: var(--text-inverse);
+  box-shadow: 0 8px 32px rgba(46, 13, 37, 0.24);
+}
+
+/* Gold CTA Button with subtle shimmer */
+.staff-v2 .staff-btn-gold {
+  background: var(--grad-gold);
+  color: var(--maroon-900);
+  font-weight: 700;
+  border-radius: var(--radius-button);
+  box-shadow: 0 4px 14px rgba(212, 162, 76, 0.35);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.staff-v2 .staff-btn-gold:hover {
+  background: var(--grad-gold-hover);
+  box-shadow: 0 6px 20px rgba(212, 162, 76, 0.45);
+  transform: translateY(-1px);
+}
+
+.staff-v2 .staff-btn-gold:active {
+  transform: translateY(0);
+}
+
+/* Shimmer effect for primary CTAs */
+@keyframes gold-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.staff-v2 .shimmer-active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: gold-shimmer 3.5s infinite;
+  pointer-events: none;
+}
+
+/* Subtle Pulsing Live Dot */
+@keyframes live-dot-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.6;
+  }
+}
+
+.staff-v2 .live-pulse-dot {
+  animation: live-dot-pulse 2s infinite ease-in-out;
+}
+
+/* Operational Chip Glow */
+.staff-v2 .operational-chip {
+  background-color: #E8F8F0;
+  border: 1px solid #A6E8C8;
+  color: #166534;
+  box-shadow: 0 0 12px rgba(31, 169, 113, 0.15);
+}
+
+/* Responsive custom scrollbars inside staff portal */
+.staff-v2 ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.staff-v2 ::-webkit-scrollbar-track {
+  background: #FAF7F9;
+}
+.staff-v2 ::-webkit-scrollbar-thumb {
+  background: #DEC9D7;
+  border-radius: 9999px;
+}
+.staff-v2 ::-webkit-scrollbar-thumb:hover {
+  background: #B98A2E;
+}
+
+/* Subtle, unobtrusive scrollbar for fixed sidebar */
+.staff-v2 .sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(230, 194, 122, 0.2) transparent;
+}
+.staff-v2 .sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.staff-v2 .sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.staff-v2 .sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(230, 194, 122, 0.2);
+  border-radius: 9999px;
+}
+.staff-v2 .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 194, 122, 0.45);
+}
+
+/* Table styling */
+.staff-v2 table thead th {
+  background-color: var(--bg-section);
+  color: var(--text-secondary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.staff-v2 table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.15s ease;
+}
+
+.staff-v2 table tbody tr:hover {
+  background-color: var(--bg-section);
+}
+
+/* Input & Select styles */
+.staff-v2 input,
+.staff-v2 select,
+.staff-v2 textarea {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.staff-v2 input:focus,
+.staff-v2 select:focus,
+.staff-v2 textarea:focus {
+  outline: none;
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 3px rgba(212, 162, 76, 0.18);
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .staff-v2 * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

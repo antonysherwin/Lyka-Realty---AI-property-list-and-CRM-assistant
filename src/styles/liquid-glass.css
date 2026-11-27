@@ -1,0 +1,560 @@
+/* ==========================================================================
+   Lyka Realty — Liquid Glass material layer
+   Visual-only treatment scoped to the staff portal (.staff-v2).
+   All colors come from the existing Lyka brand tokens; no new palette.
+   ========================================================================== */
+
+.staff-v2 {
+  /* Glass material tokens (brand-derived, theme-agnostic) */
+  --glass-blur-lg: 22px;
+  --glass-blur-md: 16px;
+  --glass-blur-sm: 10px;
+
+  --glass-surface: rgba(255, 255, 255, 0.46);
+  --glass-surface-strong: rgba(255, 255, 255, 0.88);
+  --glass-surface-soft: rgba(255, 255, 255, 0.34);
+  --glass-edge: rgba(255, 255, 255, 0.66);
+  --glass-edge-brand: rgba(222, 201, 215, 0.55);
+  --glass-gold-edge: rgba(230, 194, 122, 0.45);
+
+  --glass-sheen: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.66) 0%,
+    rgba(255, 255, 255, 0.20) 40%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+
+  --glass-shadow:
+    0 20px 48px -26px rgba(59, 18, 48, 0.34),
+    0 2px 8px rgba(59, 18, 48, 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+
+  --glass-shadow-hover:
+    0 30px 66px -30px rgba(59, 18, 48, 0.42),
+    0 4px 12px rgba(59, 18, 48, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+
+  --glass-dark-surface: rgba(46, 13, 37, 0.74);
+  --glass-dark-edge: rgba(230, 194, 122, 0.26);
+}
+
+/* --------------------------------------------------------------------------
+   Ambient backdrop — existing maroon / gold / pink hues only.
+   Gives every glass surface something subtle to refract.
+   -------------------------------------------------------------------------- */
+.staff-v2:not(.crm-theme-light) {
+  background-color: #faf7f9 !important;
+  background-image:
+    radial-gradient(1100px 700px at 12% -8%, rgba(230, 194, 122, 0.30) 0%, transparent 62%),
+    radial-gradient(940px 680px at 96% 0%, rgba(78, 26, 61, 0.18) 0%, transparent 64%),
+    radial-gradient(860px 640px at 52% 112%, rgba(214, 51, 108, 0.10) 0%, transparent 62%),
+    linear-gradient(162deg, #fdfbfd 0%, #faf7f9 55%, #f6eff4 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  transition: background-color 0.4s ease;
+}
+
+.staff-v2.crm-theme-light {
+  background-color: #faf6f9 !important;
+  background-image:
+    radial-gradient(1100px 720px at 10% -10%, rgba(230, 194, 122, 0.26) 0%, transparent 64%),
+    radial-gradient(920px 660px at 98% 0%, rgba(214, 51, 108, 0.08) 0%, transparent 62%),
+    linear-gradient(162deg, #ffffff 0%, #faf6f9 55%, #f7eef3 100%) !important;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* Let the ambient canvas show through the workspace */
+.staff-v2 main,
+.staff-v2 main.bg-\[\#FAF7F9\] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.staff-v2.crm-theme-light main {
+  background-color: transparent !important;
+}
+
+/* --------------------------------------------------------------------------
+   Top navigation header — preserved burgundy, now translucent glass
+   -------------------------------------------------------------------------- */
+.staff-v2 header {
+  background-color: rgba(46, 13, 37, 0.74) !important;
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(78, 26, 61, 0.58) 0%,
+      rgba(59, 18, 48, 0.34) 52%,
+      rgba(46, 13, 37, 0.58) 100%
+    ) !important;
+  border-bottom: 1px solid var(--glass-dark-edge) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(1.4);
+  backdrop-filter: blur(var(--glass-blur-lg)) saturate(1.4);
+  box-shadow:
+    0 14px 38px -22px rgba(15, 3, 12, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 -1px 0 rgba(230, 194, 122, 0.16);
+  transition: background-color 0.4s ease, box-shadow 0.3s ease;
+}
+
+.staff-v2.crm-theme-light header {
+  background-color: rgba(255, 255, 255, 0.62) !important;
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(255, 255, 255, 0.42) 55%,
+      rgba(250, 246, 249, 0.55) 100%
+    ) !important;
+  border-bottom: 1px solid rgba(230, 194, 122, 0.38) !important;
+  box-shadow:
+    0 14px 38px -24px rgba(59, 18, 48, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(230, 194, 122, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   Left sidebar — premium burgundy glass / light frost
+   -------------------------------------------------------------------------- */
+.staff-v2 aside {
+  background-color: rgba(46, 13, 37, 0.78) !important;
+  background-image:
+    linear-gradient(
+      168deg,
+      rgba(59, 18, 48, 0.74) 0%,
+      rgba(46, 13, 37, 0.80) 55%,
+      rgba(37, 7, 29, 0.86) 100%
+    ) !important;
+  border-right: 1px solid rgba(230, 194, 122, 0.20) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.35);
+  backdrop-filter: blur(24px) saturate(1.35);
+  box-shadow:
+    24px 0 56px -38px rgba(15, 3, 12, 0.75),
+    inset -1px 0 0 rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background-color 0.4s ease;
+}
+
+.staff-v2.crm-theme-light aside {
+  background-color: rgba(255, 255, 255, 0.55) !important;
+  background-image:
+    linear-gradient(
+      168deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(255, 255, 255, 0.40) 58%,
+      rgba(250, 246, 249, 0.50) 100%
+    ) !important;
+  border-right: 1px solid rgba(222, 201, 215, 0.55) !important;
+  box-shadow:
+    24px 0 56px -40px rgba(59, 18, 48, 0.26),
+    inset -1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Light sidebar: keep the gold labels and telephony card legible on frost */
+.staff-v2.crm-theme-light header .text-\[\#E6C27A\],
+.staff-v2.crm-theme-light aside .uppercase.text-\[\#E6C27A\] {
+  color: #9b7020 !important;
+}
+
+.staff-v2.crm-theme-light aside .bg-black\/25 {
+  background-color: rgba(78, 26, 61, 0.05) !important;
+  border-color: rgba(222, 201, 215, 0.7) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+}
+
+.staff-v2.crm-theme-light aside .bg-black\/25 .text-\[\#E6C27A\] {
+  color: #9b7020 !important;
+}
+
+.staff-v2.crm-theme-light aside .bg-black\/25 .text-\[\#DEC9D7\],
+.staff-v2.crm-theme-light aside .bg-black\/25 .text-\[\#DEC9D7\]\/80 {
+  color: #6b5563 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Generic glass cards — every white/rounded card, chart panel and table shell
+   (Large top-level surfaces only, to avoid nested backdrop filters.)
+   -------------------------------------------------------------------------- */
+.staff-v2 .bg-white.rounded-2xl,
+.staff-v2 .bg-white.rounded-3xl {
+  background-color: var(--glass-surface) !important;
+  background-image: var(--glass-sheen) !important;
+  border-color: var(--glass-edge) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(1.35);
+  backdrop-filter: blur(var(--glass-blur-lg)) saturate(1.35);
+  box-shadow: var(--glass-shadow);
+  transition:
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+}
+
+.staff-v2 .bg-white.rounded-2xl:hover,
+.staff-v2 .bg-white.rounded-3xl:hover {
+  border-color: var(--glass-gold-edge) !important;
+  box-shadow: var(--glass-shadow-hover);
+}
+
+/* Modal dialogs need a denser frost for comfortable reading */
+.staff-v2 .bg-white.rounded-3xl,
+.staff-v2 .fixed.inset-0 .bg-white.rounded-2xl,
+.staff-v2 .fixed.inset-0 .bg-white.rounded-3xl {
+  background-color: var(--glass-surface-strong) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.3);
+  backdrop-filter: blur(28px) saturate(1.3);
+  box-shadow:
+    0 40px 110px -46px rgba(35, 6, 26, 0.62),
+    0 0 0 1px rgba(222, 201, 215, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Nested white chips (buttons, quotes, info tiles) — translucent, no blur */
+.staff-v2 .bg-white.rounded-xl,
+.staff-v2 .bg-white.rounded-lg {
+  background-color: rgba(255, 255, 255, 0.46) !important;
+  border-color: rgba(222, 201, 215, 0.5) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Floating popovers (settings menu, menus) — denser frost for legibility */
+.staff-v2 .bg-white.rounded-2xl.staff-glass-popover,
+.staff-v2 .bg-white.rounded-3xl.staff-glass-popover {
+  background-color: rgba(255, 255, 255, 0.90) !important;
+  background-image: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(250, 246, 249, 0.88) 100%
+  ) !important;
+  border-color: rgba(222, 201, 215, 0.66) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow:
+    0 30px 74px -32px rgba(46, 13, 37, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  transform-origin: top right;
+  animation: staff-glass-pop-in 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes staff-glass-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Secondary neutral chips and wells */
+.staff-v2 .bg-\[\#FAF7F9\] {
+  background-color: rgba(255, 255, 255, 0.40) !important;
+}
+
+.staff-v2 .hover\:bg-\[\#F3E6EE\]:hover {
+  background-color: rgba(243, 230, 238, 0.60) !important;
+}
+
+/* Hairlines: keep the rose-grey brand border but soften it for glass */
+.staff-v2 .border-\[\#EDE3EA\] {
+  border-color: var(--glass-edge-brand) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Hero banner — layered burgundy glass with a soft golden reflection
+   -------------------------------------------------------------------------- */
+.staff-v2 .staff-glass-hero {
+  position: relative;
+  background-color: rgba(59, 18, 48, 0.92) !important;
+  background-image:
+    radial-gradient(120% 150% at 0% 0%, rgba(230, 194, 122, 0.20) 0%, transparent 55%),
+    linear-gradient(
+      135deg,
+      rgba(78, 26, 61, 0.94) 0%,
+      rgba(59, 18, 48, 0.90) 50%,
+      rgba(46, 13, 37, 0.95) 100%
+    ) !important;
+  border: 1px solid rgba(230, 194, 122, 0.30) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(1.25);
+  backdrop-filter: blur(var(--glass-blur-lg)) saturate(1.25);
+  box-shadow:
+    0 30px 80px -36px rgba(46, 13, 37, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(230, 194, 122, 0.10);
+  transition: box-shadow 0.3s ease;
+}
+
+.staff-v2 .staff-glass-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(58% 90% at 88% -10%, rgba(255, 255, 255, 0.16) 0%, transparent 62%),
+    linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.06) 48%, transparent 60%);
+  pointer-events: none;
+}
+
+.staff-v2 .staff-glass-hero:hover {
+  box-shadow:
+    0 34px 90px -38px rgba(46, 13, 37, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* Keep hero typography legible in light mode */
+.staff-v2.crm-theme-light .staff-glass-hero h1,
+.staff-v2.crm-theme-light .staff-glass-hero .text-white {
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   KPI cards — preserve each card's maroon/hot identity, add liquid glass
+   -------------------------------------------------------------------------- */
+.staff-v2 .staff-glass-kpi {
+  background-color: rgba(59, 18, 48, 0.76) !important;
+  background-image:
+    radial-gradient(130% 130% at 0% 0%, rgba(229, 72, 77, 0.22) 0%, transparent 56%),
+    linear-gradient(
+      145deg,
+      rgba(78, 20, 45, 0.88) 0%,
+      rgba(59, 18, 48, 0.78) 58%,
+      rgba(46, 13, 37, 0.88) 100%
+    ) !important;
+  border-color: rgba(253, 184, 191, 0.30) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur-md)) saturate(1.25);
+  backdrop-filter: blur(var(--glass-blur-md)) saturate(1.25);
+  box-shadow:
+    0 18px 40px -24px rgba(46, 13, 37, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(229, 72, 77, 0.10);
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.staff-v2 .staff-glass-kpi::after {
+  content: '';
+  position: absolute;
+  top: -45%;
+  left: -25%;
+  width: 58%;
+  height: 190%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 45%,
+    transparent 100%
+  );
+  transform: rotate(9deg);
+  opacity: 0.65;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.staff-v2 .staff-glass-kpi:hover {
+  border-color: rgba(253, 184, 191, 0.48) !important;
+  box-shadow:
+    0 26px 54px -26px rgba(46, 13, 37, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.staff-v2 .staff-glass-kpi:hover::after {
+  opacity: 1;
+}
+
+/* Light theme: keep KPI numerals/hierarchy bright on the maroon glass */
+.staff-v2.crm-theme-light .staff-glass-kpi,
+.staff-v2.crm-theme-light .staff-glass-kpi .text-white {
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   Tables, filters and thead
+   -------------------------------------------------------------------------- */
+.staff-v2 thead,
+.staff-v2 table thead th {
+  background-color: rgba(255, 255, 255, 0.34) !important;
+  border-bottom: 1px solid rgba(222, 201, 215, 0.50) !important;
+}
+
+.staff-v2.crm-theme-light thead {
+  background-color: rgba(255, 255, 255, 0.46) !important;
+}
+
+.staff-v2 table tbody tr {
+  border-bottom: 1px solid rgba(222, 201, 215, 0.38);
+}
+
+.staff-v2 table tbody tr:hover {
+  background-color: rgba(243, 230, 238, 0.34) !important;
+}
+
+.staff-v2.crm-theme-light tbody tr:hover {
+  background-color: rgba(245, 231, 239, 0.48) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Inputs, selects and search wells
+   -------------------------------------------------------------------------- */
+.staff-v2 input:not([type='checkbox']):not([type='radio']):not([type='range']),
+.staff-v2 select,
+.staff-v2 textarea {
+  background-color: rgba(255, 255, 255, 0.52) !important;
+  border-color: rgba(222, 201, 215, 0.58) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.staff-v2.crm-theme-light input:not([type='checkbox']):not([type='radio']):not([type='range']),
+.staff-v2.crm-theme-light select,
+.staff-v2.crm-theme-light textarea {
+  background-color: rgba(255, 255, 255, 0.58) !important;
+}
+
+.staff-v2 input:focus,
+.staff-v2 select:focus,
+.staff-v2 textarea:focus {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  border-color: var(--gold-500) !important;
+  box-shadow:
+    0 0 0 3px rgba(212, 162, 76, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Chart tooltips — frosted, dense enough for crisp values
+   -------------------------------------------------------------------------- */
+.staff-v2 .recharts-tooltip-wrapper .bg-white {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(222, 201, 215, 0.62) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur-sm)) saturate(1.2);
+  backdrop-filter: blur(var(--glass-blur-sm)) saturate(1.2);
+  box-shadow: 0 20px 44px -20px rgba(46, 13, 37, 0.36);
+}
+
+/* Keep the plotted chart area completely readable */
+.staff-v2 .recharts-surface {
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Modal / drawer backdrops — deeper frost, brand-tinted
+   -------------------------------------------------------------------------- */
+.staff-v2 .fixed.inset-0.bg-black\/60,
+.staff-v2 .fixed.inset-0.bg-black\/70,
+.staff-v2 .fixed.inset-0.bg-black\/80,
+.staff-v2 .fixed.inset-0.bg-black\/85 {
+  background-color: rgba(24, 4, 19, 0.52) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+
+.staff-v2.crm-theme-light .fixed.inset-0.bg-black\/60,
+.staff-v2.crm-theme-light .fixed.inset-0.bg-black\/70,
+.staff-v2.crm-theme-light .fixed.inset-0.bg-black\/80,
+.staff-v2.crm-theme-light .fixed.inset-0.bg-black\/85 {
+  background-color: rgba(35, 6, 26, 0.34) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Floating AI Advisor trigger — liquid gold glass
+   -------------------------------------------------------------------------- */
+.staff-v2 button[title='Open AI Property Advisor'] {
+  background-color: rgba(229, 186, 115, 0.82) !important;
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.58) 0%,
+      rgba(230, 194, 122, 0.22) 38%,
+      rgba(185, 138, 46, 0.34) 100%
+    ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.45);
+  backdrop-filter: blur(14px) saturate(1.45);
+  box-shadow:
+    0 18px 44px -18px rgba(46, 13, 37, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(155, 112, 32, 0.18);
+}
+
+.staff-v2 button[title='Open AI Property Advisor']:hover {
+  background-color: rgba(236, 199, 132, 0.94) !important;
+  box-shadow:
+    0 24px 54px -18px rgba(46, 13, 37, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbars blend with the glass canvas
+   -------------------------------------------------------------------------- */
+.staff-v2 ::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+/* --------------------------------------------------------------------------
+   Progressive enhancement fallback when backdrop-filter is unavailable
+   -------------------------------------------------------------------------- */
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  .staff-v2 .bg-white.rounded-2xl,
+  .staff-v2 .bg-white.rounded-3xl {
+    background-color: rgba(255, 255, 255, 0.94) !important;
+  }
+
+  .staff-v2 header,
+  .staff-v2 aside {
+    background-color: rgba(46, 13, 37, 0.97) !important;
+  }
+
+  .staff-v2.crm-theme-light header,
+  .staff-v2.crm-theme-light aside {
+    background-color: rgba(255, 255, 255, 0.96) !important;
+  }
+
+  .staff-v2 .recharts-tooltip-wrapper .bg-white {
+    background-color: #ffffff !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive: compact header controls on small screens (no overflow)
+   -------------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  .staff-v2 header {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  .staff-v2 header select {
+    max-width: 76px;
+  }
+}
+
+@media (max-width: 359px) {
+  .staff-v2 header {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: reduced motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .staff-v2 .bg-white.rounded-2xl,
+  .staff-v2 .bg-white.rounded-3xl,
+  .staff-v2 .staff-glass-kpi,
+  .staff-v2 .staff-glass-kpi::after,
+  .staff-v2 .staff-glass-hero,
+  .staff-v2 .staff-glass-popover,
+  .staff-v2 button[title='Open AI Property Advisor'] {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .staff-v2 .staff-glass-kpi::after {
+    opacity: 0.35;
+  }
+}
